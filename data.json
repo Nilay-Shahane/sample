@@ -1,0 +1,124 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "city": "Mumbai"
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": "jane@example.com",
+      "city": "Pune"
+    },
+    {
+      "id": 3,
+      "name": "Rahul Sharma",
+      "email": "rahul@example.com",
+      "city": "Delhi"
+    },
+    {
+      "id": 4,
+      "name": "Priya Patel",
+      "email": "priya@example.com",
+      "city": "Mumbai"
+    },
+    {
+      "id": 5,
+      "name": "Aarav Mehta",
+      "email": "aarav@example.com",
+      "city": "Bangalore"
+    },
+    {
+      "id": 6,
+      "name": "Sneha Kulkarni",
+      "email": "sneha@example.com",
+      "city": "Pune"
+    },
+    {
+      "id": 7,
+      "name": "Arjun Reddy",
+      "email": "arjun@example.com",
+      "city": "Hyderabad"
+    },
+    {
+      "id": 8,
+      "name": "Ananya Iyer",
+      "email": "ananya@example.com",
+      "city": "Chennai"
+    },
+    {
+      "id": 9,
+      "name": "Vikram Singh",
+      "email": "vikram@example.com",
+      "city": "Jaipur"
+    },
+    {
+      "id": 10,
+      "name": "Ishita Desai",
+      "email": "ishita@example.com",
+      "city": "Mumbai"
+    },
+    {
+      "id": 11,
+      "name": "Karan Malhotra",
+      "email": "karan@example.com",
+      "city": "Delhi"
+    },
+    {
+      "id": 12,
+      "name": "Meera Nair",
+      "email": "meera@example.com",
+      "city": "Kochi"
+    },
+    {
+      "id": 13,
+      "name": "Aditya Joshi",
+      "email": "aditya@example.com",
+      "city": "Pune"
+    },
+    {
+      "id": 14,
+      "name": "Riya Kapoor",
+      "email": "riya@example.com",
+      "city": "Chandigarh"
+    },
+    {
+      "id": 15,
+      "name": "Dev Shah",
+      "email": "dev@example.com",
+      "city": "Ahmedabad"
+    },
+    {
+      "id": 16,
+      "name": "Sana Khan",
+      "email": "sana@example.com",
+      "city": "Mumbai"
+    },
+    {
+      "id": 17,
+      "name": "Kabir Das",
+      "email": "kabir@example.com",
+      "city": "Kolkata"
+    },
+    {
+      "id": 18,
+      "name": "Tanya Roy",
+      "email": "tanya@example.com",
+      "city": "Bangalore"
+    },
+    {
+      "id": 19,
+      "name": "Rohan Gupta",
+      "email": "rohan@example.com",
+      "city": "Delhi"
+    },
+    {
+      "id": 20,
+      "name": "Aisha Fernandes",
+      "email": "aisha@example.com",
+      "city": "Goa"
+    }
+  ]
+}
