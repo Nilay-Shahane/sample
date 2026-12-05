@@ -22,17 +22,6 @@ export default function Header() {
       <h1 className="text-lg font-semibold tracking-tight text-gray-900">
         My App
       </h1>
-
-      {/* User Profile */}
-      <div className="flex items-center gap-4">
-        <button className="rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900">
-          <span className="text-lg">⚙</span>
-        </button>
-
-        <div className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-purple-100 text-sm font-semibold text-purple-700">
-          N
-        </div>
-      </div>
     </header>
   );
 }

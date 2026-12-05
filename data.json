@@ -1,124 +1,48 @@
 {
-  "users": [
+  "trending": [
     {
       "id": 1,
-      "name": "John Doe",
-      "email": "john@example.com",
-      "city": "Mumbai"
+      "name": "Wireless Headphones",
+      "category": "Electronics",
+      "price": 1999,
+      "originalPrice": 2499,
+      "rating": 4.5,
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800",
+      "description": "Comfortable wireless headphones for everyday listening.",
+      "isTrending": true
     },
     {
       "id": 2,
-      "name": "Jane Smith",
-      "email": "jane@example.com",
-      "city": "Pune"
+      "name": "Classic Sneakers",
+      "category": "Fashion",
+      "price": 2499,
+      "originalPrice": 2999,
+      "rating": 4.4,
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",
+      "description": "Everyday sneakers with a clean, versatile look.",
+      "isTrending": true
     },
     {
       "id": 3,
-      "name": "Rahul Sharma",
-      "email": "rahul@example.com",
-      "city": "Delhi"
+      "name": "Minimal Smartwatch",
+      "category": "Electronics",
+      "price": 3299,
+      "originalPrice": 3999,
+      "rating": 4.3,
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800",
+      "description": "A minimal smartwatch for your everyday routine.",
+      "isTrending": true
     },
     {
       "id": 4,
-      "name": "Priya Patel",
-      "email": "priya@example.com",
-      "city": "Mumbai"
-    },
-    {
-      "id": 5,
-      "name": "Aarav Mehta",
-      "email": "aarav@example.com",
-      "city": "Bangalore"
-    },
-    {
-      "id": 6,
-      "name": "Sneha Kulkarni",
-      "email": "sneha@example.com",
-      "city": "Pune"
-    },
-    {
-      "id": 7,
-      "name": "Arjun Reddy",
-      "email": "arjun@example.com",
-      "city": "Hyderabad"
-    },
-    {
-      "id": 8,
-      "name": "Ananya Iyer",
-      "email": "ananya@example.com",
-      "city": "Chennai"
-    },
-    {
-      "id": 9,
-      "name": "Vikram Singh",
-      "email": "vikram@example.com",
-      "city": "Jaipur"
-    },
-    {
-      "id": 10,
-      "name": "Ishita Desai",
-      "email": "ishita@example.com",
-      "city": "Mumbai"
-    },
-    {
-      "id": 11,
-      "name": "Karan Malhotra",
-      "email": "karan@example.com",
-      "city": "Delhi"
-    },
-    {
-      "id": 12,
-      "name": "Meera Nair",
-      "email": "meera@example.com",
-      "city": "Kochi"
-    },
-    {
-      "id": 13,
-      "name": "Aditya Joshi",
-      "email": "aditya@example.com",
-      "city": "Pune"
-    },
-    {
-      "id": 14,
-      "name": "Riya Kapoor",
-      "email": "riya@example.com",
-      "city": "Chandigarh"
-    },
-    {
-      "id": 15,
-      "name": "Dev Shah",
-      "email": "dev@example.com",
-      "city": "Ahmedabad"
-    },
-    {
-      "id": 16,
-      "name": "Sana Khan",
-      "email": "sana@example.com",
-      "city": "Mumbai"
-    },
-    {
-      "id": 17,
-      "name": "Kabir Das",
-      "email": "kabir@example.com",
-      "city": "Kolkata"
-    },
-    {
-      "id": 18,
-      "name": "Tanya Roy",
-      "email": "tanya@example.com",
-      "city": "Bangalore"
-    },
-    {
-      "id": 19,
-      "name": "Rohan Gupta",
-      "email": "rohan@example.com",
-      "city": "Delhi"
-    },
-    {
-      "id": 20,
-      "name": "Aisha Fernandes",
-      "email": "aisha@example.com",
-      "city": "Goa"
+      "name": "Desk Planter",
+      "category": "Home",
+      "price": 499,
+      "originalPrice": 699,
+      "rating": 4.2,
+      "image": "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=800",
+      "description": "A simple decorative planter for your desk or shelf.",
+      "isTrending": true
     }
   ]
 }

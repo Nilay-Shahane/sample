@@ -4,6 +4,7 @@ import AppLayout from "./pages/AppLayout";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
+import LandingPage from './pages/LandingPage'
 import AuthInitializer from "./components/AuthInitializer";
 import ProtectedLayout from "./components/ProtectedLayout";
 
@@ -88,19 +89,20 @@ export default function App() {
       />
 
       <Routes>
+        <Route path="/landing" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
 
-        <Route element={<AuthInitializer />}>
-          <Route element={<ProtectedLayout />}>
+        {/* <Route element={<AuthInitializer />}> */}
+          {/* <Route element={<ProtectedLayout />}> */}
             <Route element={<AppLayout />}>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<NotFound />} />
             </Route>
-          </Route>
-        </Route>
+          {/* </Route> */}
+        {/* </Route> */}
       </Routes>
     </BrowserRouter>
   );
