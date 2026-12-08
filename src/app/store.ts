@@ -1,13 +1,15 @@
 import { configureStore } from "@reduxjs/toolkit";
-import mainReducer from "../features/mainSlice";
 import uiReducer from "../features/uiSlice";
 import authReducer from "../features/authSlice";
+import productReducer from "../features/productSlice";
+import cartReducer from "../features/cartSlice";
 
 export const store = configureStore({
   reducer: {
     ui: uiReducer,
-    main: mainReducer,
     auth: authReducer,
+    products: productReducer,
+    cart: cartReducer,
   },
 });
 

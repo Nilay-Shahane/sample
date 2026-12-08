@@ -1,133 +1,197 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
+import { fetchProducts } from "../features/productSlice";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchUsers } from "../features/mainSlice";
-import type { AppDispatch, RootState } from "../app/store";
+import type { RootState, AppDispatch } from "../app/store";
+import type { ProductPreview } from "../types/product";
+import { useNavigate } from "react-router-dom";
+//#TODO remove a TODO
+// import NoProduct from "./dashboard/NoProduct";
+import ProductModal from "./dashboard/ProductModal";
+import ProductCard from "./dashboard/ProductCard";
+import ProductFilters from "./dashboard/ProductFilters";
 
-export default function DashBoard() {
+interface DashBoardProps {
+  search: string;
+  setSearch: (value: string) => void;
+}
+
+export default function DashBoard({ search, setSearch }: DashBoardProps) {
   const dispatch = useDispatch<AppDispatch>();
+  const navigate = useNavigate();
 
-  const { userData, loading, error } = useSelector(
-    (state: RootState) => state.main,
+  const { products, searchResults, productsStatus, searchStatus, error } =
+    useSelector((state: RootState) => state.products);
+
+  const [selectedProduct, setSelectedProduct] = useState<ProductPreview | null>(
+    null,
   );
 
-  const [selectedUser, setSelectedUser] = useState<
-    (typeof userData)[number] | null
-  >(null);
+  const [category, setCategory] = useState("All");
+
+  const [priceRange, setPriceRange] = useState("all");
+
+  const [minRating, setMinRating] = useState(0);
+
+  const [sortBy, setSortBy] = useState("default");
+
+  const sortedProducts = useMemo(() => {
+    // 1. Select products
+    const baseProducts = search.trim() ? searchResults : products;
+
+    // 2. Category filtering
+    const categoryFiltered = baseProducts.filter((product) => {
+      if (category === "All") {
+        return true;
+      }
+
+      return product.category === category;
+    });
+
+    // 3. Price filtering
+    const priceFiltered = categoryFiltered.filter((product) => {
+      switch (priceRange) {
+        case "under500":
+          return product.price < 500;
+
+        case "500to1000":
+          return product.price >= 500 && product.price <= 1000;
+
+        case "1000to5000":
+          return product.price > 1000 && product.price <= 5000;
+
+        case "above5000":
+          return product.price > 5000;
+
+        default:
+          return true;
+      }
+    });
+
+    // 4. Rating filtering
+    const ratingFiltered = priceFiltered.filter(
+      (product) => (product.rating ?? 0) >= minRating,
+    );
+
+    // 5. Sorting
+    const sorted = [...ratingFiltered].sort((a, b) => {
+      if (sortBy === "lowToHigh") {
+        return a.price - b.price;
+      }
+
+      if (sortBy === "highToLow") {
+        return b.price - a.price;
+      }
+
+      return 0;
+    });
+
+    return sorted;
+  }, [
+    products,
+    searchResults,
+    search,
+    category,
+    priceRange,
+    minRating,
+    sortBy,
+  ]);
+
+  const categories = useMemo(() => {
+    return [
+      ...new Set(
+        products
+          .map((product) => product.category)
+          .filter((category): category is string => Boolean(category)), //#TODO
+      ),
+    ];
+  }, [products]);
 
   useEffect(() => {
-    dispatch(fetchUsers());
-  }, [dispatch]);
+    if (productsStatus === "idle") {
+      dispatch(fetchProducts());
+    }
+  }, [dispatch, productsStatus]);
 
-  if (loading) return <p className="p-8 text-white-500">Loading users...</p>;
-  if (error) return <p className="p-8 text-red-500">{error}</p>;
+  const handleContinueShopping = () => {
+    if (!selectedProduct) return;
+
+    navigate(`/product/${selectedProduct._id}`);
+    setSelectedProduct(null);
+  };
+
+  if (productsStatus === "loading") {
+    return <p className="text-base text-gray-600">Loading products...</p>;
+  }
+
+  if (productsStatus === "failed") {
+    return <p className="text-base text-red-600">{error}</p>;
+  }
+
+  if (searchStatus === "loading") {
+    return <p className="text-base text-gray-600">Searching products...</p>;
+  }
+  //#TODO check use
 
   return (
-    <main className="min-h-screen bg-gray-50 p-5">
-      <div className="mb-2">
-        <h1 className="text-2xl font-bold text-[var(--text)]">Users</h1>
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          View all registered users.
-        </p>
-      </div>
-
-      <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-white">
-        <div className="border-b border-[var(--border)] px-6 py-4">
-          <h2 className="font-semibold text-[var(--text)]">
-            All Users ({userData.length})
-          </h2>
-        </div>
-
-        <div className="divide-y divide-[var(--border)]">
-          {userData.length === 0 ? (
-            <p className="p-6 text-sm text-[var(--text-secondary)]">
-              No users found.
-            </p>
-          ) : (
-            userData.map((user) => (
-              <div
-                key={user.id}
-                onClick={() => setSelectedUser(user)}
-                className="flex cursor-pointer flex-col gap-3 px-6 py-4 transition-colors hover:bg-[var(--accent-bg)] sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-bg)] font-semibold text-[var(--accent)]">
-                    {user.name.charAt(0).toUpperCase()}
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-semibold text-[var(--text)]">
-                      {user.name}
-                    </h3>
-                    <p className="text-sm text-[var(--text-secondary)]">
-                      {user.email}
-                    </p>
-                  </div>
-                </div>
-
-                <p className="text-sm text-[var(--text-secondary)] sm:text-right">
-                  {user.city}
-                </p>
-              </div>
-            ))
-          )}
-        </div>
-      </div>
-
-      {/* User Details Modal */}
-      {selectedUser && (
-        <div
-          onClick={() => setSelectedUser(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-sm"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
-          >
-            <button
-              onClick={() => setSelectedUser(null)}
-              className="absolute right-5 top-5 text-gray-400 hover:text-gray-900"
-            >
-              ✕
-            </button>
-
-            <div className="mb-6 flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-xl font-bold text-blue-600">
-                {selectedUser.name.charAt(0).toUpperCase()}
-              </div>
-
-              <div>
-                <h2 className="text-xl font-bold text-gray-900">
-                  {selectedUser.name}
-                </h2>
-                <p className="text-sm text-gray-500">User Profile</p>
-              </div>
-            </div>
-
-            <div className="space-y-4 rounded-xl bg-gray-50 p-5">
-              <div>
-                <p className="text-xs text-gray-400">Email</p>
-                <p className="mt-1 text-sm font-medium text-gray-800">
-                  {selectedUser.email}
-                </p>
-              </div>
-
-              <div>
-                <p className="text-xs text-gray-400">City</p>
-                <p className="mt-1 text-sm font-medium text-gray-800">
-                  {selectedUser.city}
-                </p>
-              </div>
-
-              <div>
-                <p className="text-xs text-gray-400">User ID</p>
-                <p className="mt-1 text-sm font-medium text-gray-800">
-                  {selectedUser.id}
-                </p>
-              </div>
-            </div>
+    <>
+      <div className="flex flex-col gap-4">
+        <ProductFilters
+          categories={categories}
+          category={category}
+          setCategory={setCategory}
+          priceRange={priceRange}
+          setPriceRange={setPriceRange}
+          minRating={minRating}
+          setMinRating={setMinRating}
+          sortBy={sortBy}
+          setSortBy={setSortBy}
+        />
+        {sortedProducts.length > 0 ? (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+            {sortedProducts.map((product) => (
+              <ProductCard
+                key={product._id}
+                product={product}
+                setSelectedProduct={setSelectedProduct}
+              />
+            ))}
           </div>
-        </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center py-12 text-center">
+            <h3 className="text-xl font-semibold text-gray-800">
+              No products found
+            </h3>
+            <p className="mt-1.5 text-base text-gray-500">
+              Try changing your search or filters.
+            </p>
+            <button
+              onClick={() => {
+                setCategory("All");
+                setPriceRange("all");
+                setMinRating(0);
+                setSortBy("default");
+                setSearch("");
+              }}
+              className="mt-4 rounded-lg bg-[#FF593D] px-4 py-2 text-base text-white hover:bg-[#e94b32]"
+            >
+              Clear All
+            </button>
+          </div>
+        )}
+      </div>
+
+      {selectedProduct && (
+        <ProductModal
+          selectedProduct={selectedProduct}
+          setSelectedProduct={() => setSelectedProduct(null)}
+          // #TODO
+          // function
+          // consistency
+          // in
+          // calling
+          handleContinueShopping={handleContinueShopping}
+        />
       )}
-    </main>
+    </>
   );
 }

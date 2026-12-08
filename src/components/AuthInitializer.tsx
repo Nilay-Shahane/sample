@@ -1,12 +1,17 @@
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import type { AppDispatch } from "../app/store";
 import { checkAuth } from "../features/authSlice";
 
 export default function AuthInitializer() {
   const dispatch = useDispatch<AppDispatch>();
+  const location = useLocation();
+
+  const isAuthPage =
+    location.pathname.includes("/login") ||
+    location.pathname.includes("/signup");
 
   useEffect(() => {
     dispatch(checkAuth())
@@ -16,9 +21,9 @@ export default function AuthInitializer() {
       })
       .catch(() => {
         console.log("No active session");
-        toast.error("Not authenticated");
+        if (!isAuthPage) toast.error("Not authenticated");
       });
-  }, [dispatch]);
+  }, [dispatch, isAuthPage]);
 
-  return <Outlet />;;
+  return <Outlet />;
 }

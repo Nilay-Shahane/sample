@@ -1,20 +1,10 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-
-interface User {
-  id: string;
-  name: string;
-  email: string;
-}
-export interface SignupCredentials {
-  name: string;
-  email: string;
-  password: string;
-  address: string;
-}
-interface LoginCredentials {
-  email: string;
-  password: string;
-}
+import type {
+  User,
+  LoginCredentials,
+  SignupCredentials,
+  UpdateProfileCredentials,
+} from "../types/user";
 
 interface AuthState {
   user: User | null;
@@ -42,7 +32,7 @@ export const checkAuth = createAsyncThunk("auth/checkAuth", async () => {
   if (!response.ok) {
     throw new Error("Unable to authenticate user");
   }
-
+  console.log("checkAuth", data);
   return data.userData;
 });
 
@@ -92,6 +82,43 @@ export const loginUser = createAsyncThunk(
   },
 );
 
+export const logoutUser = createAsyncThunk("auth/logoutUser", async () => {
+  const response = await fetch("http://localhost:5000/api/auth/logout", {
+    method: "POST",
+    credentials: "include",
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Logout failed");
+  }
+
+  return data;
+});
+
+export const updateProfile = createAsyncThunk(
+  "auth/updateProfile",
+  async (credentials: UpdateProfileCredentials) => {
+    const response = await fetch("http://localhost:5000/api/auth/me", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify(credentials),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Profile update failed");
+    }
+    console.log(data);
+    return data.user;
+  },
+);
+
 const authSlice = createSlice({
   name: "auth",
   initialState,
@@ -101,6 +128,9 @@ const authSlice = createSlice({
       state.isAuthenticated = false;
       state.status = "idle";
       state.isCheckingAuth = false;
+      state.error = null;
+    },
+    errorClose: (state) => {
       state.error = null;
     },
   },
@@ -119,10 +149,11 @@ const authSlice = createSlice({
       })
       .addCase(signupUser.rejected, (state, action) => {
         console.log(action);
-        console.log(action.payload);
-        console.log(action.error);
+        console.log("Action payload", action.payload);
+        console.log("Action error", action.error);
         state.status = "failed";
-        state.error = (action.payload as string) || "Signup failed";
+        state.error = action.error.message || "Signup failed";
+        console.log("state error", state.error);
       })
 
       .addCase(loginUser.pending, (state) => {
@@ -152,16 +183,50 @@ const authSlice = createSlice({
         state.status = "succeeded";
         state.error = null;
       })
-      .addCase(checkAuth.rejected, (state) => {
+      .addCase(checkAuth.rejected, (state, action) => {
         state.isCheckingAuth = false;
         state.user = null;
         state.isAuthenticated = false;
         state.status = "failed";
-        state.error = "Unable to verify user";
+        state.error = action.error.message || "Authorization failed";
+      })
+      .addCase(logoutUser.pending, (state) => {
+        state.isCheckingAuth = true;
+        state.error = null;
+        state.status = "loading";
+      })
+
+      .addCase(logoutUser.fulfilled, (state) => {
+        state.user = null;
+        state.isAuthenticated = false;
+        state.status = "idle";
+        state.isCheckingAuth = false;
+        state.error = null;
+      })
+      .addCase(logoutUser.rejected, (state, action) => {
+        state.error = action.error.message || "Logout failed";
+        state.isCheckingAuth = false;
+        state.status = "failed";
+      })
+      .addCase(updateProfile.pending, (state) => {
+        state.status = "loading";
+        state.error = null;
+      })
+
+      .addCase(updateProfile.fulfilled, (state, action) => {
+        state.status = "succeeded";
+        state.user = action.payload;
+        console.log("update user", state.user);
+        state.error = null;
+      })
+
+      .addCase(updateProfile.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.error.message || "Profile update failed";
       });
   },
 });
 
-export const { logout } = authSlice.actions;
+export const { logout, errorClose } = authSlice.actions;
 
 export default authSlice.reducer;

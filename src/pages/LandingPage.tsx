@@ -5,12 +5,12 @@ import WhySamaanFooter from "../components/WhySamaanFooter";
 import TrendingProducts from "../components/TrendingProducts";
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white ">
       <LandingNavbar />
-<LandingHero/>
-<LandingStats/>
-<TrendingProducts/>np
-<WhySamaanFooter/>
+      <LandingHero />
+      <LandingStats />
+      <TrendingProducts />
+      <WhySamaanFooter />
       {/* Hero section comes here */}
     </div>
   );

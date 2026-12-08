@@ -1,17 +1,25 @@
 import { useState, useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { loginUser } from "../features/authSlice";
-import { useSelector } from "react-redux";
-import type { RootState } from "../app/store";
-import type { AppDispatch } from "../app/store";
+import type { RootState, AppDispatch } from "../app/store";
 import { useNavigate, Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import { Eye, EyeOff } from "lucide-react";
 
 export default function Login() {
-  const { status, error } = useSelector((state: RootState) => state.auth);
+  const { status, isAuthenticated } = useSelector(
+    (state: RootState) => state.auth,
+  );
+
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    console.log("auth", isAuthenticated);
+    if (isAuthenticated) {
+      navigate("/home", { replace: true });
+    }
+  }, [isAuthenticated, navigate]);
 
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState("");
@@ -79,13 +87,12 @@ export default function Login() {
       return;
     }
 
-    // Dispatch loginUser thunk here later
     try {
       const user = await dispatch(loginUser({ email, password })).unwrap();
 
       console.log("Logged in:", user);
-      toast.success(`Welcome back, ${user.email}!`);
-      navigate("/");
+      toast.success(`Welcome back, ${user.name}!`);
+      navigate("/home");
     } catch (error: unknown) {
       console.log("Login failed:", error);
       const errorMsg =
@@ -97,19 +104,27 @@ export default function Login() {
       clearFields();
     }
   }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 px-4 py-10">
-      <div className="w-full max-w-md rounded-2xl border border-white/80 bg-white/90 p-8 shadow-xl shadow-slate-200/60 backdrop-blur-sm sm:p-10">
+    <div className="flex min-h-screen items-center justify-center bg-[#FFF8F5] px-4 py-5">
+      <div className="w-full max-w-md rounded-2xl border border-orange-100 bg-white p-5 shadow-xl shadow-orange-100/60 sm:p-10">
+        {/* Logo */}
+        <Link to="/home" className="mb-5 inline-flex items-center">
+          <span className="text-2xl font-extrabold tracking-tight text-gray-900">
+            samaan<span className="text-[#FF593D]">.</span>
+          </span>
+        </Link>
+
         <h1 className="text-2xl font-bold text-gray-900">Welcome back</h1>
 
         <p className="mt-2 text-sm text-gray-500">Login to your account</p>
-        {error && <p className="text-sm text-red-500">{error}</p>}
+
         <form
           onSubmit={(e) => {
             e.preventDefault();
             handleLogin();
           }}
-          className="mt-6 space-y-5"
+          className="mt-4 space-y-5"
         >
           {/* Email */}
           <div>
@@ -125,7 +140,7 @@ export default function Login() {
                 setEmailTouched(true);
               }}
               placeholder="Enter your email"
-              className="mt-2 w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="mt-2 w-full rounded-lg border border-gray-300 px-3 py-2 outline-none transition focus:border-[#FF593D] focus:ring-2 focus:ring-[#FF593D]/15"
             />
 
             {emailError && (
@@ -148,35 +163,38 @@ export default function Login() {
                   setPasswordTouched(true);
                 }}
                 placeholder="Enter your password"
-                className="mt-2 w-full rounded-lg border border-gray-300 px-3 py-2 pr-11 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                className="mt-2 w-full rounded-lg border border-gray-300 px-3 py-2 pr-11 outline-none transition focus:border-[#FF593D] focus:ring-2 focus:ring-[#FF593D]/15"
               />
 
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-3 top-7 -translate-y-1/2 text-gray-400 transition hover:text-gray-700"
+                className="absolute right-3 top-7 -translate-y-1/2 text-gray-400 transition hover:text-[#FF593D]"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
               </button>
             </div>
+
             {passwordError && (
               <p className="mt-1 text-sm text-red-500">{passwordError}</p>
             )}
           </div>
 
+          {/* Submit */}
           <button
             type="submit"
             disabled={status === "loading"}
-            className="w-full rounded-lg bg-blue-600 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md active:translate-y-0 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-sm"
+            className="w-full rounded-lg bg-[#FF593D] py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ed4930] hover:shadow-md active:translate-y-0 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF593D] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-sm"
           >
             {status === "loading" ? "Logging in..." : "Login"}
           </button>
+
           <p className="mt-6 text-center text-sm text-gray-500">
             Don't have an account?{" "}
             <Link
               to="/signup"
-              className="font-semibold text-blue-600 transition hover:text-blue-700"
+              className="font-semibold text-[#FF593D] transition hover:text-[#ed4930]"
             >
               Sign up
             </Link>

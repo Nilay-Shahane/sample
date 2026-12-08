@@ -7,7 +7,7 @@ function Home() {
   return (
     <div>
       <SearchBar search={search} setSearch={setSearch} />
-      <DashBoard />
+      <DashBoard search={search} setSearch={setSearch} />
     </div>
   );
 }
